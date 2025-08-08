@@ -1,0 +1,12 @@
+replicaCount: 1
+image:
+  repository: postgres
+  tag: "13"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 5432
+secret:
+  postgresUser: postgres
+  postgresPassword: mysecretpassword
+  postgresDb: mydb

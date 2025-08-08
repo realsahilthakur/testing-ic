@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: flask-app-stack
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/realsahilthakur/testing-ic.git
+    targetRevision: main
+    path: helm-charts
+    helm:
+      releaseName: flask-app-stack
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: app
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

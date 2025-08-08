@@ -1,0 +1,47 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flask-app
+  namespace: app
+spec:
+  replicas: {{ .Values.replicaCount }}
+  selector:
+    matchLabels:
+      app: flask-app
+  template:
+    metadata:
+      labels:
+        app: flask-app
+    spec:
+      containers:
+      - name: flask-app
+        image: {{ .Values.image.repository }}:{{ .Values.image.tag }}
+        imagePullPolicy: {{ .Values.image.pullPolicy }}
+        ports:
+        - containerPort: 5000
+        env:
+        - name: PGDB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: flask-config
+              key: pgdb-host
+        - name: PGDB_NAME
+          valueFrom:
+            configMapKeyRef:
+              name: flask-config
+              key: pgdb-name
+        - name: PGDB_USER
+          valueFrom:
+            secretKeyRef:
+              name: flask-secret
+              key: pgdb-user
+        - name: PGDB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: flask-secret
+              key: pgdb-password
+        - name: REDIS_HOST
+          valueFrom:
+            secretKeyRef:
+              name: flask-secret
+              key: redis-host

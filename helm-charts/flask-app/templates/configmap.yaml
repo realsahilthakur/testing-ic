@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: flask-config
+  namespace: app
+data:
+  pgdb-host: {{ .Values.config.pgdbHost }}
+  pgdb-name: {{ .Values.config.pgdbName }}

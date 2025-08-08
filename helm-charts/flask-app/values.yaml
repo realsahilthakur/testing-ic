@@ -1,0 +1,15 @@
+replicaCount: 1
+image:
+  repository: my-flask-app
+  tag: "1.0"
+  pullPolicy: IfNotPresent
+service:
+  type: ClusterIP
+  port: 5000
+config:
+  pgdbHost: postgres-service.db.svc.cluster.local
+  pgdbName: mydb
+secret:
+  pgdbUser: postgres
+  pgdbPassword: mysecretpassword
+  redisHost: redis-service.redis.svc.cluster.local
