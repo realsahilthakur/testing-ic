@@ -1,6 +1,6 @@
 replicaCount: 1
 image:
-  repository: my-flask-app
+  repository: realsahilthakur/my-flask:v1
   tag: "1.0"
   pullPolicy: IfNotPresent
 service:
