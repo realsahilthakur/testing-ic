@@ -7,7 +7,7 @@ spec:
   project: default
   source:
     repoURL: https://github.com/realsahilthakur/testing-ic.git
-    targetRevision: main
+    targetRevision: master
     path: helm-charts
     helm:
       releaseName: flask-app-stack
